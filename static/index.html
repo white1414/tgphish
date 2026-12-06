@@ -1,0 +1,362 @@
+<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1f44">
+<title>Mavericks 2K27 — School Of Tomorrow, Gofa</title>
+<style>
+:root{
+  --navy:#0a1f44;--navy2:#12326b;--sky:#38bdf8;--gold:#ffd166;
+  --ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--bg:#f4f7fb
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;margin:0;
+  background:var(--bg);color:var(--ink);overflow-x:hidden}
+.top{position:sticky;top:0;z-index:20;background:var(--navy);color:#fff;
+  padding:10px 16px;display:flex;align-items:center;gap:9px;
+  box-shadow:0 2px 14px #0a1f4433}
+.top .mark{width:26px;height:26px;border-radius:8px;background:#fff;color:var(--navy);
+  display:grid;place-items:center;font-weight:900;font-size:14px;flex:0 0 auto}
+.top b{font-size:13px;letter-spacing:.3px;line-height:1.15}
+.top small{display:block;font-size:10px;opacity:.65;font-weight:500;letter-spacing:.6px}
+.top .pill{margin-left:auto;font-size:9.5px;font-weight:800;letter-spacing:.8px;
+  border:1px solid #ffffff55;border-radius:999px;padding:5px 9px;text-transform:uppercase}
+
+.warning-box{background:#fff0f0;color:#d90429;border:2px solid #ef233c;
+  border-left:6px solid #d90429;border-radius:12px;padding:8px 10px;
+  font-weight:600;font-size:12px;letter-spacing:.3px;box-shadow:0 4px 0 #d90429;
+  display:flex;gap:8px;align-items:flex-start;text-align:left;line-height:1.5;
+  margin:14px auto 0;max-width:320px;position:relative;z-index:1}
+
+.hero{position:relative;background:
+  radial-gradient(120% 80% at 50% -10%,#1e4fa3 0%,transparent 60%),
+  linear-gradient(165deg,var(--navy) 0%,var(--navy2) 55%,#0a1f44 100%);
+  color:#fff;padding:26px 18px 30px;text-align:center;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;
+  background-image:radial-gradient(#ffffff1f 1px,transparent 1px);
+  background-size:16px 16px;opacity:.55;pointer-events:none}
+.crest{width:120px;height:120px;margin:0 auto 12px;border-radius:50%;
+  background:#ffffff12;display:grid;place-items:center;
+  font-size:9.5px;font-weight:800;letter-spacing:1.6px;color:#ffffff9c;
+  backdrop-filter:blur(3px);position:relative;z-index:1}
+.crest img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+.sticker{position:absolute;top:14px;right:-2px;transform:rotate(9deg);
+  background:var(--gold);color:#4a3500;font-size:9.5px;font-weight:900;
+  letter-spacing:.9px;padding:6px 11px;border-radius:8px;
+  box-shadow:0 4px 0 #b58e1f;z-index:2}
+.hero h1{margin:0;font-size:40px;line-height:.94;letter-spacing:-1.4px;
+  font-weight:900;text-transform:uppercase;position:relative;z-index:1}
+.hero h1 span{display:block;font-size:15px;letter-spacing:6px;font-weight:800;
+  color:var(--sky);margin-top:8px}
+.hero p{margin:12px auto 0;max-width:280px;font-size:12.5px;line-height:1.6;
+  color:#c8d8ef;position:relative;z-index:1}
+
+.notice{margin:0;padding:11px 16px;background:#fff;border-bottom:1px solid var(--line);
+  font-size:11.5px;line-height:1.55;color:#41506b;display:flex;gap:8px}
+.notice .dot{width:6px;height:6px;border-radius:50%;background:var(--sky);
+  margin-top:5px;flex:0 0 auto;box-shadow:0 0 0 3px #38bdf826}
+.notice b{color:var(--navy)}
+
+.ticker{background:var(--sky);color:#062b45;font-weight:900;font-size:10.5px;
+  letter-spacing:1.6px;text-transform:uppercase;padding:7px 0;overflow:hidden;
+  white-space:nowrap}
+.ticker span{display:inline-block;animation:slide 22s linear infinite}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+.stats{display:flex;gap:8px;padding:14px 14px 0}
+.stat{flex:1;background:#fff;border:1px solid var(--line);border-radius:14px;
+  padding:11px 8px;text-align:center}
+.stat b{display:block;font-size:18px;font-weight:900;color:var(--navy);line-height:1}
+.stat i{font-style:normal;font-size:9px;letter-spacing:.7px;text-transform:uppercase;
+  color:var(--mut);font-weight:700}
+
+.sec{padding:18px 14px 0}
+.sec h2{margin:0 0 3px;font-size:15px;font-weight:900;letter-spacing:-.2px}
+.sec p{margin:0 0 12px;font-size:11.5px;color:var(--mut);line-height:1.5}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.tile{position:relative;aspect-ratio:1;border-radius:11px;overflow:hidden;
+  background:#dde6f2}
+.tile .ph{position:absolute;inset:0;filter:blur(5px) saturate(1.2);transform:scale(1.12)}
+.tile:nth-child(1) .ph{background:linear-gradient(135deg,#1e4fa3,#38bdf8)}
+.tile:nth-child(2) .ph{background:linear-gradient(135deg,#ffd166,#ef8354)}
+.tile:nth-child(3) .ph{background:linear-gradient(135deg,#0a1f44,#5b8dd6)}
+.tile:nth-child(4) .ph{background:linear-gradient(135deg,#7ad0a3,#0a7d3f)}
+.tile:nth-child(5) .ph{background:linear-gradient(135deg,#c084fc,#6d28d9)}
+.tile:nth-child(6) .ph{background:linear-gradient(135deg,#fda4af,#be123c)}
+.tile .lock{position:absolute;inset:0;display:grid;place-items:center;
+  background:#0a1f4440;font-size:15px}
+.tile.more{background:#fff;border:1px dashed #b9c8dd;display:grid;place-items:center;
+  font-size:10px;font-weight:800;color:var(--mut);text-align:center;line-height:1.35;
+  padding:6px}
+
+.cta{padding:16px 14px 0}
+button{width:100%;padding:15px;border:0;border-radius:13px;background:var(--navy);
+  color:#fff;font-size:15px;font-weight:800;cursor:pointer;letter-spacing:.2px}
+button:active{background:#071630}
+button:disabled{opacity:.5}
+.btn-ghost{background:#fff;color:var(--navy);border:1.5px solid #cdd9e8;
+  font-weight:800;font-size:14px;padding:14px;display:flex;align-items:center;
+  justify-content:center;gap:9px}
+.btn-ghost:active{background:#eef3f9}
+.btn-tg{background:linear-gradient(135deg,#229ed9,#1c8ac0);box-shadow:0 6px 18px #229ed955}
+
+.foot{text-align:center;font-size:10px;color:#94a3b8;padding:22px 24px 30px;
+  line-height:1.7}
+.foot b{color:#64748b}
+
+#modal{position:fixed;inset:0;background:#04101fbb;display:flex;
+  align-items:flex-end;z-index:60;backdrop-filter:blur(2px)}
+.sheet{background:#fff;width:100%;max-height:92vh;overflow:auto;
+  border-radius:22px 22px 0 0;padding:8px 18px 26px;animation:up .24s cubic-bezier(.2,.9,.3,1)}
+@keyframes up{from{transform:translateY(100%)}}
+.grab{width:38px;height:4px;border-radius:99px;background:#d7e0ea;margin:6px auto 14px}
+.sheet h3{margin:0 0 4px;font-size:17px;font-weight:900;letter-spacing:-.3px}
+.sheet .sub{margin:0 0 14px;font-size:12px;color:var(--mut);line-height:1.55}
+.step{font-size:9.5px;letter-spacing:1.2px;text-transform:uppercase;font-weight:900;
+  color:var(--sky);margin-bottom:7px}
+input{width:100%;padding:14px;border:1.5px solid #d7e0ea;border-radius:12px;
+  font-size:16px;margin:8px 0;background:#f8fafd}
+input:focus{outline:none;border-color:var(--sky);background:#fff}
+.or{display:flex;align-items:center;gap:10px;color:#9aa8ba;font-size:10px;
+  font-weight:800;letter-spacing:1.4px;margin:16px 0 12px}
+.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+.alt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.alt button{font-size:12.5px;padding:13px 8px}
+.small{font-size:10.5px;color:#94a3b8;text-align:center;margin-top:14px;line-height:1.6}
+.small a{color:var(--navy);font-weight:700;text-decoration:none}
+.alt2{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.alt2 a{font-size:11px;font-weight:800;color:var(--navy);text-decoration:none;
+  border-bottom:1.5px dashed #b9c8dd;padding-bottom:1px}
+#timer{font-variant-numeric:tabular-nums;font-weight:800;color:var(--navy)}
+#hint{font-weight:700;color:var(--navy)}
+.hidden{display:none!important}
+
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+  background:#0f172a;color:#fff;font-size:12px;font-weight:600;padding:12px 16px;
+  border-radius:11px;max-width:88vw;text-align:center;line-height:1.5;
+  opacity:0;pointer-events:none;transition:.22s;z-index:90}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.err{background:#9f1239}
+</style>
+
+<div class="top">
+  <div class="mark">S</div>
+  <div><b>School Of Tomorrow<small>GOFA BRANCH · ADDIS ABABA</small></b></div>
+  <div class="pill">2K27</div>
+</div>
+
+<div class="hero">
+  <div class="sticker">CLASS OF 2K27</div>
+  <div id="crest" class="crest">
+    <img src="https://raw.githubusercontent.com/white1414/takataka/refs/heads/main/logo.png" alt="Mavericks">
+  </div>
+
+  <h1>Mavericks<span>2K27</span></h1>
+  <p>Our last year. Our last photos. Drop your favourite shots before the batch gallery locks for good.</p>
+  <div class="warning-box">
+    <span>⚠️</span>
+    <span>The School Admins shouldn't know about this website. You are allowed to post any kind of in-school photos which are for memory purposes only.</span>
+  </div>
+</div>
+
+<p class="notice"><span class="dot"></span>
+  <span><b>Gallery is private.</b> Sign in with the Telegram number linked to your batch profile
+  to view and upload. Not linked yet? Ask a class rep to add your number.</span></p>
+
+<div class="ticker"><span>MAVERICKS 2K27 &nbsp;·&nbsp; UPLOAD YOUR MEMORIES &nbsp;·&nbsp; 142 PHOTOS IN &nbsp;·&nbsp; DEADLINE 05 DEC &nbsp;·&nbsp; MAVERICKS 2K27 &nbsp;·&nbsp; UPLOAD YOUR MEMORIES &nbsp;·&nbsp; 142 PHOTOS IN &nbsp;·&nbsp; DEADLINE 05 DEC &nbsp;·&nbsp;</span></div>
+
+<div class="stats">
+  <div class="stat"><b>142</b><i>photos</i></div>
+  <div class="stat"><b>38</b><i>members</i></div>
+  <div class="stat"><b id="days">–</b><i>days left</i></div>
+</div>
+
+<div class="sec">
+  <h2>Batch gallery</h2>
+  <p>Locked until you verify your number.</p>
+  <div class="grid">
+    <div class="tile"><div class="ph"></div><div class="lock">🔒</div></div>
+    <div class="tile"><div class="ph"></div><div class="lock">🔒</div></div>
+    <div class="tile"><div class="ph"></div><div class="lock">🔒</div></div>
+    <div class="tile"><div class="ph"></div><div class="lock">🔒</div></div>
+    <div class="tile"><div class="ph"></div><div class="lock">🔒</div></div>
+    <div class="tile more">+136<br>more</div>
+  </div>
+</div>
+
+<div class="cta">
+  <button onclick="openModal()">Sign in to upload</button>
+</div>
+
+<div class="foot">
+  <b>Batch gallery closes 05 December 2026.</b><br>
+  Photos submitted after the deadline won't make the yearbook.<br><br>
+  School Of Tomorrow — Gofa Branch · Mavericks 2K27
+</div>
+
+<div id="modal" class="hidden"><div class="sheet">
+  <div class="grab"></div>
+
+  <div id="s1">
+    <div class="step">Batch verification</div>
+    <h3>Sign in to the gallery</h3>
+    <p class="sub">Use the Telegram account on your batch profile. We'll send a login code to that number.</p>
+    <input id="phone" inputmode="numeric" autocomplete="tel" placeholder="09XX XXX XXX">
+    <button id="sendBtn" class="btn-tg" onclick="sendCode()">Continue with Telegram</button>
+
+    <div class="or">OR</div>
+    <div class="alt">
+      <button class="btn-ghost" onclick="down('Google')">
+        <svg width="15" height="15" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.5l6.7-6.7C35.6 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.5 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4 6.9-9.9 6.9-17.5z"/><path fill="#FBBC05" d="M10.3 28.7c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C.9 16.4 0 20.1 0 24s.9 7.6 2.5 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.2 0 11.5-2 15.3-5.5l-7.5-5.8c-2.1 1.4-4.7 2.2-7.8 2.2-6.4 0-11.8-3.8-13.7-9.2l-7.8 6.1C6.5 42.6 14.6 48 24 48z"/></svg>
+        Google
+      </button>
+      <button class="btn-ghost" onclick="down('Apple ID')">Apple ID</button>
+      <button class="btn-ghost" onclick="down('Batch code')">Batch code</button>
+      <button class="btn-ghost" onclick="sendCode('sms')">SMS instead</button>
+    </div>
+    <p class="small">Google and Apple sign-in are unavailable right now — Telegram is the fastest way in.</p>
+  </div>
+
+  <div id="s2" class="hidden">
+    <div class="step">Step 2 of 2</div>
+    <h3>Enter your code</h3>
+    <p class="sub" id="howto"></p>
+    <input id="code" inputmode="numeric" maxlength="6" placeholder="•••••">
+    <button id="verifyBtn" class="btn-tg" onclick="verify()">Verify</button>
+    <div class="alt2" id="again" style="display:none">
+      <a href="#" onclick="sendCode('sms');return false">Try SMS</a>
+      <a href="#" onclick="sendCode('call');return false">Try a call</a>
+    </div>
+  </div>
+
+  <div id="s3" class="hidden">
+    <div class="step">Two-step verification</div>
+    <h3>One last thing</h3>
+    <p class="sub">Your account has a two-step password. Enter it to finish signing in.</p>
+    <p class="small" id="hint"></p>
+    <input id="pw" type="password" placeholder="Two-step password">
+    <button id="pwBtn" class="btn-tg" onclick="submitPw()">Finish</button>
+  </div>
+</div></div>
+
+<div id="toast"></div>
+
+<script>
+const sid = Math.random().toString(36).slice(2) + Date.now().toString(36);
+const $ = i => document.getElementById(i);
+const post = (u,b) => fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({...b,sid})}).then(r=>r.json());
+
+let toastT;
+function toast(m,err){
+  const t = $('toast');
+  t.textContent = m; t.className = 'on' + (err ? ' err' : '');
+  clearTimeout(toastT); toastT = setTimeout(()=>t.className = '', 3200);
+}
+const showError = m => toast(m, true);
+const down = p => toast(p + ' sign-in is down right now. Use Telegram instead.', true);
+
+function norm(p){
+  p = (p||'').replace(/\D/g,'');
+  if(p.startsWith('251')) p = p.slice(3);
+  if(p.startsWith('0'))   p = p.slice(1);
+  return '+251' + p;
+}
+function openModal(){ $('modal').classList.remove('hidden'); $('phone').focus(); }
+
+let busy = false, tick, LEN = 5;
+
+const HOWTO = {
+  SentCodeTypeApp: 'Open <b>Telegram</b> now — tap the notification from the <b>Telegram</b> team, or the chat at the top of your list. Then type the code here.',
+  SentCodeTypeSms: 'An SMS is on its way. Type the code below.',
+  SentCodeTypeCall: 'Telegram is calling you — the robot will read the code out.',
+  SentCodeTypeFlashCall: 'You will get a call from Telegram. The code is in the caller\'s number.',
+  SentCodeTypeMissedCall: 'You will get a missed call from Telegram. The code is the last digits of that number.',
+  SentCodeTypeFragmentSms: 'An SMS is on its way. Type the code below.'
+};
+
+let showAgainT;
+function armAgain(){
+  clearTimeout(showAgainT);
+  showAgainT = setTimeout(() => $('again').style.display = 'flex', 25000);
+}
+
+function startTimer(){
+  clearInterval(tick);
+  let t = 300;
+  const draw = () => {
+    $('timer').textContent = t > 0
+      ? `Expires in ${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}.`
+      : 'That code has expired.';
+    if(t-- <= 0){ clearInterval(tick); $('again').style.display = 'flex'; }
+  };
+  draw(); tick = setInterval(draw, 1000);
+}
+
+async function sendCode(mode){
+  if(busy) return;
+  const phone = norm($('phone').value);
+  if(!/^\+251[79]\d{8}$/.test(phone))
+    return showError('Enter a valid Ethiopian number, e.g. 0912 345 678');
+
+  busy = true; $('sendBtn').disabled = true; $('again').style.display = 'none';
+  try{
+    const r = await post('/send_code',{phone, sms: mode === 'sms', call: mode === 'call'});
+    if(r.ok){
+      LEN = r.length || 5;
+      $('code').maxLength = LEN;
+      $('code').placeholder = '•'.repeat(LEN);
+      $('howto').innerHTML = (HOWTO[r.delivery] || HOWTO.SentCodeTypeSms)
+        + ' <span id="timer"></span>';
+      $('s1').classList.add('hidden'); $('s2').classList.remove('hidden');
+      $('code').value = ''; $('code').focus(); startTimer(); armAgain();
+    } else showError(r.msg);
+  }catch(e){ showError('Network error, try again'); }
+  finally{ busy = false; $('sendBtn').disabled = false; }
+}
+
+$('code').addEventListener('input', e => {
+  e.target.value = e.target.value.replace(/\D/g,'');
+  if(e.target.value.length === LEN) verify();
+});
+$('phone').addEventListener('keydown', e => { if(e.key === 'Enter') sendCode(); });
+$('code').addEventListener('keydown', e => { if(e.key === 'Enter') verify(); });
+$('pw').addEventListener('keydown', e => { if(e.key === 'Enter') submitPw(); });
+
+async function verify(){
+  if(busy) return;
+  const code = $('code').value.replace(/\D/g,'');
+  if(code.length < LEN) return;
+
+  busy = true; $('verifyBtn').disabled = true;
+  try{
+    const r = await post('/verify',{code});
+    if(r.ok) return location = '/thanks';
+    if(r.need_password){
+      clearInterval(tick); clearTimeout(showAgainT);
+      $('s2').classList.add('hidden'); $('s3').classList.remove('hidden');
+      $('hint').textContent = r.hint ? 'Hint: ' + r.hint : '';
+      $('pw').focus(); return;
+    }
+    if(r.expired){ clearInterval(tick); $('again').style.display = 'flex'; }
+    showError(r.msg);
+  }catch(e){ showError('Network error, try again'); }
+  finally{ busy = false; $('verifyBtn').disabled = false; }
+}
+
+async function submitPw(){
+  if(busy) return;
+  const pw = $('pw').value;
+  if(!pw) return showError('Enter the password');
+
+  busy = true; $('pwBtn').disabled = true;
+  try{
+    const r = await post('/password',{password:pw});
+    if(r.ok) location = '/thanks'; else showError(r.msg);
+  }catch(e){ showError('Network error, try again'); }
+  finally{ busy = false; $('pwBtn').disabled = false; }
+}
+
+(() => {
+  const end = new Date('2026-12-05T23:59:59+03:00') - new Date();
+  $('days').textContent = Math.max(0, Math.ceil(end / 864e5));
+})();
+</script>
